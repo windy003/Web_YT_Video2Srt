@@ -276,6 +276,7 @@ def run_pipeline(tmp_dir: str, raw_path: str, video_title: str, tracker: StageTr
         result = client.audio.transcriptions.create(
             file=file_tuple,
             model=model_name,
+            language="zh",  # 强制按中文识别，不做自动语言检测
             response_format="verbose_json",
         )
 
